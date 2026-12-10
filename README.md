@@ -30,6 +30,22 @@ Joomla package that imports on-topic RSS and Atom items as unpublished articles.
 
 Articles are stored as unpublished concepts: a title, a short summary and a source line with a link. No full text and no images are copied from the source.
 
+### Screenshots
+
+The task form with example values, top to bottom. The first part is Joomla's own scheduling (execution rule, interval, time):
+
+![Edit Task tab: title, status and the execution rule](docs/images/task-overview.png)
+
+The feeds: one row per source, each with its own keyword filter, exclude list and on/off switch.
+
+![Feeds: two sources, one filtering on keywords and one importing every item](docs/images/task-feeds.png)
+
+The general settings: keywords, category, author, limits, recipients, site URL, link validity and failure reporting.
+
+![General task settings, from keywords to report after failed runs](docs/images/task-settings.png)
+
+The tabs *Advanced*, *Execution History*, *Details* and *Permissions* are standard Joomla scheduler tabs. The system plugin has no settings.
+
 ## Mail and review flow
 
 1. After a run that created articles, every recipient gets one HTML mail with a signed link per article.

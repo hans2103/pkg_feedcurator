@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Feed Curator is a Joomla package (`pkg_feedcurator`) that imports on-topic RSS and Atom items as **unpublished** articles. A board member publishes or discards each item from a link in a mail. Built for Platform Gehandicapten Valkenswaard (gehandicaptenvalkenswaard.nl), usable by any Joomla site.
+Feed Curator is a Joomla package (`pkg_feedcurator`) that imports on-topic RSS and Atom items as **unpublished** articles. A board member publishes or discards each item from a link in a mail. Usable by any Joomla site.
 
 - `plg_task_feedcurator`: scheduled task *Import feed items* (routine `feedcurator.import`): fetches the configured feeds and saves matching items as unpublished articles.
 - `plg_system_feedcurator`: the review page (`onAjaxFeedcurator`, via `com_ajax`) behind the mail link.

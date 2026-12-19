@@ -1,10 +1,10 @@
 # Ontwerp: pkg_feedcurator — onderwerpgebonden nieuws uit RSS, met goedkeuring per mail
 
-Datum: 2026-11-26 · Eerste gebruiker: gehandicaptenvalkenswaard.nl · Status: concept
+Datum: 2026-11-26 · Status: concept
 
 ## Waarom
 
-Het laatste eigen nieuwsbericht op gehandicaptenvalkenswaard.nl is van december 2022; de site oogt daardoor
+Het laatste eigen nieuwsbericht op de eerste site is van december 2022; de site oogt daardoor
 stil, terwijl de gemeente en landelijke organisaties wel nieuws over het onderwerp publiceren. Hans wil dat
 nieuws automatisch binnenhalen, **alleen als het over het onderwerp van de site gaat**, altijd met verwijzing
 naar de bron. Een bestuurslid beslist per bericht of het online komt, met één klik vanuit een mail.
@@ -23,7 +23,7 @@ je zonder code toevoegt.
 ## Niet-doelen
 
 - Geen volledige tekst of afbeeldingen van de bron overnemen (auteursrecht): titel, korte samenvatting, link.
-- Geen scraping van sites zonder feed (Valkenswaard24, Rijksoverheid, Agenda 22).
+- Geen scraping van sites zonder feed (lokale nieuwssites, Rijksoverheid, Agenda 22).
 - Geen AI-samenvatting of AI-beoordeling van relevantie.
 - Geen herinneringsmails, geen beheerscherm buiten wat Joomla al heeft (artikelbeheer, Scheduled Tasks).
 - Geen bijwerken van een bericht als de bron het later wijzigt.
@@ -113,10 +113,10 @@ Parser met `LIBXML_NONET`, RSS 2.0 en Atom.
   "al gepubliceerd/weggegooid". De actie draait onder de identiteit van de ontvanger, dus Joomla zet de juiste naam in het actielog.
 - Pagina in de sitetaal, eenvoudig en toegankelijk (WCAG): grote knoppen, duidelijke tekst, werkt op mobiel.
 
-## Inrichting op gehandicaptenvalkenswaard.nl (in deze site-repo, na de eerste release)
+## Inrichting op de eerste site (in de site-repo, na de eerste release)
 
 - Pakket installeren via Joomla. Subcategorie "Uit de regio en het land" onder Nieuws.
-- Bronnen: gemeente Valkenswaard (`https://www.valkenswaard.nl/rss/content-list?type%5B%5D=news&sort_by=published_at&sort_order=DESC`,
+- Bronnen: de gemeente (`https://www.example.org/rss/content-list?type%5B%5D=news&sort_by=published_at&sort_order=DESC`,
   filter aan), Ieder(in) (`https://www.iederin.nl/feed/`, filter aan), Coalitie voor Inclusie
   (`https://www.coalitievoorinclusie.nl/feed/`, filter aan).
 - Startlijst trefwoorden (te verfijnen met het bestuur): beperking*, gehandicapt*, handicap*, toegankelijk*,

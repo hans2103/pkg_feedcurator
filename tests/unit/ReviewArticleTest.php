@@ -12,14 +12,14 @@ require __DIR__ . '/../bootstrap.php';
 use HKweb\Plugin\System\Feedcurator\Review\ReviewArticle;
 
 $intro = '<p>Heb je een laag inkomen? Dan kun je &amp; wil je de Gemeentepolis gebruiken.</p>'
-	. '<p class="feedcurator-source">Bron: Gemeente Valkenswaard, 26 november 2026 — '
-	. '<a href="https://www.valkenswaard.nl/polis?a=1&amp;b=2" rel="noopener" target="_blank">Lees het volledige bericht</a></p>';
+	. '<p class="feedcurator-source">Bron: Gemeente Voorbeeldstad, 26 november 2026 — '
+	. '<a href="https://www.example.org/polis?a=1&amp;b=2" rel="noopener" target="_blank">Lees het volledige bericht</a></p>';
 
 $parts = ReviewArticle::parse($intro);
 
 check('summary is the text before the source line, entities decoded', $parts['summary'], 'Heb je een laag inkomen? Dan kun je & wil je de Gemeentepolis gebruiken.');
-check('source is the text of the source line without the link and dash', $parts['source'], 'Bron: Gemeente Valkenswaard, 26 november 2026');
-check('link is the decoded href', $parts['link'], 'https://www.valkenswaard.nl/polis?a=1&b=2');
+check('source is the text of the source line without the link and dash', $parts['source'], 'Bron: Gemeente Voorbeeldstad, 26 november 2026');
+check('link is the decoded href', $parts['link'], 'https://www.example.org/polis?a=1&b=2');
 check('link text', $parts['linkText'], 'Lees het volledige bericht');
 
 check('a source ending in an accented letter keeps it', ReviewArticle::parse('<p>x</p><p class="feedcurator-source">Bron: Café — <a href="https://e.test/">y</a></p>')['source'], 'Bron: Café');

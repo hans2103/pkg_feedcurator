@@ -12,7 +12,7 @@ require __DIR__ . '/../bootstrap.php';
 use HKweb\Plugin\Task\Feedcurator\Mail\MailBody;
 
 $items = [
-	['title' => 'Nieuw <b>loket</b> & meer', 'source' => 'Gemeente Valkenswaard', 'url' => 'https://example.org/index.php?a=1&u=2&s=x'],
+	['title' => 'Nieuw <b>loket</b> & meer', 'source' => 'Gemeente Voorbeeldstad', 'url' => 'https://example.org/index.php?a=1&u=2&s=x'],
 	['title' => 'Tweede bericht', 'source' => 'Platform', 'url' => 'https://example.org/index.php?a=3&u=2&s=y'],
 ];
 
@@ -24,7 +24,7 @@ check('html contains no raw <b>', str_contains($html, '<b>'), false);
 check('html escapes the intro', str_contains($html, 'Er zijn &lt;nieuwe&gt; artikelen.'), true);
 check('html has one li per item', substr_count($html, '<li>'), 2);
 check('html links to the url with an escaped ampersand', str_contains($html, '<a href="https://example.org/index.php?a=1&amp;u=2&amp;s=x">Beoordeel</a>'), true);
-check('html shows the source', str_contains($html, 'Gemeente Valkenswaard'), true);
+check('html shows the source', str_contains($html, 'Gemeente Voorbeeldstad'), true);
 
 check('text has the url on its own line', in_array('https://example.org/index.php?a=1&u=2&s=x', explode("\n", $text), true), true);
 check('text has the second url on its own line', in_array('https://example.org/index.php?a=3&u=2&s=y', explode("\n", $text), true), true);

@@ -35,7 +35,7 @@ bash package.sh                      # packages/{versie}/pkg_feedcurator-{versie
 
 `package.sh` zonder versie stempelt niets. Installeer de zip op een testsite, of zet de extensies met `bash bin/deploy-ddev.sh` in de lokale site (rsync, geen symlinks).
 
-Testen op een DDEV-site (gehandicaptenvalkenswaard): installeer de zip, maak een geplande taak *Feed-items importeren* met de bronnen en draai hem:
+Testen op een DDEV-site: installeer de zip, maak een geplande taak *Feed-items importeren* met de bronnen en draai hem:
 
 ```bash
 ddev exec php public_html/cli/joomla.php scheduler:run --id=<taak-id>

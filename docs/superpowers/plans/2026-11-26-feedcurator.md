@@ -8,7 +8,7 @@
 
 **Tech Stack:** Joomla 5.2+/6, PHP 8.3+, MySQL/MariaDB, the HKweb `bin/` tooling, plain-PHP tests (`tests/bootstrap.php`), GitHub Actions.
 
-**Spec:** `docs/superpowers/specs/2026-11-26-feedcurator-design.md` in gehandicaptenvalkenswaard (Task 1 copies it into the new repo as `docs/superpowers/specs/`).
+**Spec:** `docs/superpowers/specs/2026-11-26-feedcurator-design.md` in the site repo (Task 1 copies it into the new repo as `docs/superpowers/specs/`).
 
 **Reference repo (read it, copy its patterns):** `~/Development/Repos/pkg_informanagement` (first pull `main`: the local clone is 1 commit behind).
 
@@ -40,7 +40,7 @@
 ### Task 1: Repository scaffold and tooling
 
 **Files:**
-- Create `~/Development/Repos/pkg_feedcurator/` with: `bin/` (copied unchanged), `.githooks/`, `.github/workflows/{validate,release}.yml`, `.editorconfig`, `.gitignore`, `.deployignore`, `cliff.toml`, `LICENSE.txt`, `docs/Ontwikkelworkflow.md`, `docs/Release en deployment procedure.md` (copied, `informanagement` → `feedcurator`, jacc → gehandicaptenvalkenswaard), `docs/superpowers/specs/2026-11-26-feedcurator-design.md`, `docs/superpowers/plans/2026-11-26-feedcurator.md`
+- Create `~/Development/Repos/pkg_feedcurator/` with: `bin/` (copied unchanged), `.githooks/`, `.github/workflows/{validate,release}.yml`, `.editorconfig`, `.gitignore`, `.deployignore`, `cliff.toml`, `LICENSE.txt`, `docs/Ontwikkelworkflow.md`, `docs/Release en deployment procedure.md` (copied, `informanagement` → `feedcurator`, site name adapted), `docs/superpowers/specs/2026-11-26-feedcurator-design.md`, `docs/superpowers/plans/2026-11-26-feedcurator.md`
 - Create `scripts.conf`, `package.xml`, `package_script.php`, `package.sh`, `updates.xml` (empty `<updates/>`), `Src/language/{en-GB,nl-NL}/pkg_feedcurator.sys.ini`
 - Create minimal installable plugins: `Src/plugins/task/feedcurator/{feedcurator.xml,services/provider.php,src/Extension/Feedcurator.php,forms/import.xml,sql/mysql/{install,uninstall}.sql,sql/mysql/updates/26.48.0.sql,language/{en-GB,nl-NL}/plg_task_feedcurator{,.sys}.ini}` and `Src/plugins/system/feedcurator/{feedcurator.xml,services/provider.php,src/Extension/Feedcurator.php,language/{en-GB,nl-NL}/plg_system_feedcurator{,.sys}.ini}`
 - Create `CLAUDE.md`, `README.md`, `AIdocs/_index.md`, `AIdocs/pkg_feedcurator.md`, `tests/bootstrap.php`, `tests/unit/LanguageContractTest.php`, `tests/shell/` (copied; `test_package_sh.sh` adapted to the two zips)
@@ -53,7 +53,7 @@
   - `#__feedcurator_sources`: `task_id INT UNSIGNED`, `url_hash CHAR(64)` (sha256 of the source URL), `first_run DATETIME`; PK (`task_id`, `url_hash`). A row means the one-time look-back of that source in that task is done.
 
 - [ ] **Step 1:** `git -C ~/Development/Repos/pkg_informanagement pull --ff-only`, then `git init` the new repo with `main`, an empty first commit, and branch `develop`. `git config core.hooksPath .githooks`.
-- [ ] **Step 2:** Copy the files listed above; adapt `scripts.conf` (PROJECT_NAME `feedcurator`, PACKAGE_ELEMENT `pkg_feedcurator`, ENV_PREFIX `FEEDCURATOR`, GITHUB_REPO `hans2103/pkg_feedcurator`, JOOMLA_DIR_DEFAULT `$HOME/Development/Sites/gehandicaptenvalkenswaard/public_html`, DDEV_PROJECT `gehandicaptenvalkenswaard`, two manifests, two DEV_LINKS, `UPDATE_NAME="Feed Curator"`, the description in English). In the workflows, replace the informanagement zip and file lists with the two feedcurator zips (keep the structure of each check).
+- [ ] **Step 2:** Copy the files listed above; adapt `scripts.conf` (PROJECT_NAME `feedcurator`, PACKAGE_ELEMENT `pkg_feedcurator`, ENV_PREFIX `FEEDCURATOR`, GITHUB_REPO `hans2103/pkg_feedcurator`, JOOMLA_DIR_DEFAULT and DDEV_PROJECT of the local site, two manifests, two DEV_LINKS, `UPDATE_NAME="Feed Curator"`, the description in English). In the workflows, replace the informanagement zip and file lists with the two feedcurator zips (keep the structure of each check).
 - [ ] **Step 3:** `package.xml` like the reference with two `<file type="plugin">` entries and the update server `https://raw.githubusercontent.com/hans2103/pkg_feedcurator/main/updates.xml`. `package_script.php` class `Pkg_FeedcuratorInstallerScript`, same PHP/Joomla floors, enables `task/feedcurator` and `system/feedcurator` on install and discover_install.
 - [ ] **Step 4:** The task routine is registered but returns `TaskStatus::OK` for now; the system plugin has an empty `onAjaxFeedcurator`. Both providers follow the reference provider. The task provider also calls `\JLoader::registerNamespace('HKweb\\Plugin\\System\\Feedcurator', JPATH_PLUGINS . '/system/feedcurator/src')`, because Task 6 uses `ReviewToken` from the system plugin.
 - [ ] **Step 5:** Run `bash bin/preflight.sh --all`, `bash tests/shell/run-all.sh`, `bash package.sh`, `php tests/unit/LanguageContractTest.php`. Expected: all green, and `packages/26.48.0/pkg_feedcurator-26.48.0.zip` holds `pkg_feedcurator.xml`, `package_script.php`, both language files, `plg_task_feedcurator.zip` and `plg_system_feedcurator.zip`.
@@ -215,4 +215,4 @@
 - [ ] **Step 1:** Write the AIdocs pages in the reference format (`History`, `Last updated`, `Verified against`, `Covers:`). They describe the settings, the run, the tables, the link format, GET/POST and the workflow limitation. README in English: what it does, requirements, installation, setting up a task, the mail and review flow, the limitation with workflows. CLAUDE.md like the reference, under 200 lines.
 - [ ] **Step 2:** `bash bin/ci-local.sh`. Expected: green. This includes preflight check 14 (AIdocs coverage) and check 7 (length).
 - [ ] **Step 3:** Commit `docs: #000 AIdocs, README en CLAUDE.md`.
-- [ ] **Step 4:** Stop. Report to Hans and ask for a go on: creating `hans2103/pkg_feedcurator` on GitHub, pushing `main`/`develop`, and the first release with `bash bin/run-release.sh`. The site setup (sources, keywords, category, the scheduler on live, the template on `/nieuws`) is a separate plan in the gehandicaptenvalkenswaard repo.
+- [ ] **Step 4:** Stop. Report to Hans and ask for a go on: creating `hans2103/pkg_feedcurator` on GitHub, pushing `main`/`develop`, and the first release with `bash bin/run-release.sh`. The site setup (sources, keywords, category, the scheduler on live, the template on `/nieuws`) is a separate plan in the site repo.
